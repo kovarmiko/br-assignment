@@ -1,0 +1,66 @@
+<div class="select">
+  @if (label(); as lbl) {
+    <label class="label" [for]="triggerId()">{{ lbl }}</label>
+  }
+
+  <button
+    [id]="triggerId()"
+    class="trigger"
+    type="button"
+    role="combobox"
+    [disabled]="isDisabled()"
+    [attr.aria-label]="ariaLabel() ?? null"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="listboxId()"
+    (click)="toggle()"
+  >
+    <span class="triggerText">
+      @if (selectedItem(); as selected) {
+        {{ selected.label }}
+      } @else {
+        <span class="placeholder">{{ placeholder() }}</span>
+      }
+    </span>
+    <span class="chevron" aria-hidden="true">▾</span>
+  </button>
+
+  @if (isOpen()) {
+    <div class="panel" [id]="listboxId()" role="listbox">
+      @if (enableSearch() || contextLabel()) {
+        <div class="panelHeader">
+          @if (enableSearch()) {
+            <input
+              #searchInput
+              class="search"
+              type="text"
+              [placeholder]="searchPlaceholder()"
+              [value]="search()"
+              (input)="onSearchInput($event)"
+            />
+          }
+
+          @if (contextLabel(); as ctx) {
+            <div class="context" aria-hidden="true">{{ ctx }}</div>
+          }
+        </div>
+      }
+
+      <div class="options">
+        @for (item of filteredItems(); track item.value; let idx = $index) {
+          <button
+            class="option"
+            type="button"
+            role="option"
+            [attr.aria-selected]="item.value === value()"
+            [attr.data-active]="isActive(idx)"
+            (click)="select(item.value)"
+          >
+            {{ item.label }}
+          </button>
+        } @empty {
+          <div class="empty" role="status">No results</div>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,115 @@
+:host {
+  display: inline-block;
+  position: relative;
+  min-width: 200px;
+  outline: none;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  color: #5b6374;
+  margin-bottom: 6px;
+}
+
+.trigger {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid #cfd6e4;
+  border-radius: 2px;
+  background: #fff;
+  color: #202636;
+  font: 500 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.trigger:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}
+
+.placeholder {
+  color: #808aa0;
+  font-weight: 500;
+}
+
+.chevron {
+  color: #5b6374;
+  font-size: 12px;
+}
+
+.panel {
+  position: absolute;
+  z-index: 1000;
+  margin-top: 6px;
+  width: 520px;
+  max-width: min(520px, calc(100vw - 48px));
+  background: #fff;
+  border: 1px solid #e3e8f2;
+  box-shadow: 0 8px 22px rgba(32, 38, 54, 0.18);
+  border-radius: 3px;
+  padding: 10px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search {
+  flex: 1;
+  border: 1px solid #dbe2ef;
+  border-radius: 2px;
+  padding: 8px 10px;
+  font: 500 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.search:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}
+
+.options {
+  margin-top: 10px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 0;
+}
+
+.context {
+  background: #e8e5ff;
+  color: #4d44a6;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 2px;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+.option {
+  width: 100%;
+  text-align: left;
+  display: block;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #202636;
+  cursor: pointer;
+  font: 500 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.option:hover,
+.option[data-active='true'] {
+  background: #f3cd00;
+}
+
+.empty {
+  padding: 10px;
+  color: #5b6374;
+  font-size: 12px;
+}
