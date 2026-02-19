@@ -1,0 +1,38 @@
+<div class="page">
+  <header class="header">
+    <h1 class="title">CUSTOMER FILTER</h1>
+    <button class="discard" type="button" (click)="discardFilters()">Discard filters</button>
+  </header>
+
+  <section class="card" aria-label="Customer filter builder">
+    <div class="steps">
+      @for (step of form.controls.steps.controls; track $index; let idx = $index) {
+        <customer-filter-step
+          [index]="idx"
+          [group]="step"
+          [eventOptions]="schemaOptions()"
+          [eventDefinition]="eventDefinitionFor(step)"
+          (duplicate)="duplicateStep(idx)"
+          (remove)="removeStep(idx)"
+        />
+      }
+    </div>
+
+    <div class="addStep">
+      <button class="addStepBtn" type="button" (click)="addStep()">+ ADD FUNNEL STEP</button>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="apply" type="button" [disabled]="!canApply()" (click)="applyFilters()">
+      Apply filters
+    </button>
+  </div>
+
+  @if (applied(); as json) {
+    <section class="result" aria-label="Applied filters JSON">
+      <h2 class="resultTitle">Applied config</h2>
+      <pre class="resultJson">{{ json }}</pre>
+    </section>
+  }
+</div>

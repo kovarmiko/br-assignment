@@ -1,0 +1,133 @@
+.step {
+  padding: 18px 18px 6px;
+}
+
+.stepHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.stepIndex {
+  color: #5b6374;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stepTitle {
+  color: #202636;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nameInput {
+  height: 32px;
+  min-width: 220px;
+  border: 1px solid #cfd6e4;
+  border-radius: 2px;
+  padding: 7px 10px;
+  font: 600 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.nameInput:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}
+
+.iconBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: #7f889d;
+  font-size: 14px;
+}
+
+.iconBtn:hover {
+  background: #f2f4f8;
+  border-color: #dbe2ef;
+}
+
+.iconBtn:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}
+
+.eventGrid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 12px;
+  row-gap: 6px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+.eventCell {
+  grid-column: 1;
+}
+
+.primaryCell {
+  grid-column: 2;
+}
+
+.linkBtn {
+  border: 0;
+  background: transparent;
+  color: #227edb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+.linkBtn:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}
+
+.refineCell {
+  grid-column: 2;
+}
+
+.refineBtn {
+  border: 0;
+  background: transparent;
+  color: #227edb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0 2px;
+}
+
+.refineBtn:hover {
+  text-decoration: underline;
+}
+
+.refineBtn:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}
+
+.andCell {
+  grid-column: 2;
+}
+
+.divider {
+  height: 1px;
+  background: #e9edf5;
+  margin-top: 18px;
+}

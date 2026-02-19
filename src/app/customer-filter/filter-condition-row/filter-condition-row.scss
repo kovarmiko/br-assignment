@@ -1,0 +1,175 @@
+.row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.row[data-inline='true'] {
+  display: flex;
+  margin-top: 0;
+}
+
+.row[data-inline='true'] .and {
+  display: none;
+}
+
+.and {
+  font-size: 11px;
+  color: #9aa3b5;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: right;
+  padding-right: 4px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.opSelect {
+  position: relative;
+  display: inline-block;
+  min-width: 160px;
+}
+
+.opTrigger {
+  height: 32px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid #cfd6e4;
+  border-radius: 2px;
+  background: #fff;
+  color: #202636;
+  cursor: pointer;
+  font: 600 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.opTrigger:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}
+
+.opPanel {
+  position: absolute;
+  z-index: 1000;
+  margin-top: 6px;
+  width: 360px;
+  max-width: min(360px, calc(100vw - 48px));
+  background: #fff;
+  border: 1px solid #e3e8f2;
+  box-shadow: 0 8px 22px rgba(32, 38, 54, 0.18);
+  border-radius: 3px;
+  padding: 0;
+}
+
+.opTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #e9edf5;
+}
+
+.opTab {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 12px 10px 10px;
+  color: #5b6374;
+  font: 700 11px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.opTab[aria-selected='true'] {
+  color: #202636;
+  box-shadow: inset 0 -3px 0 #f3cd00;
+}
+
+.opIcon {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.opTabLabel {
+  display: block;
+  letter-spacing: 0.06em;
+}
+
+.opOptions {
+  padding: 8px;
+}
+
+.opOption {
+  width: 100%;
+  text-align: left;
+  display: block;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #202636;
+  cursor: pointer;
+  font: 600 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.opOption:hover,
+.opOption[aria-selected='true'] {
+  background: #f3cd00;
+}
+
+.value {
+  height: 32px;
+  min-width: 220px;
+  flex: 1;
+  border: 1px solid #cfd6e4;
+  border-radius: 2px;
+  padding: 7px 10px;
+  font: 500 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.valueBetween {
+  min-width: 140px;
+  flex: 1 1 160px;
+}
+
+.andText {
+  color: #5b6374;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 2px;
+}
+
+.value:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}
+
+.remove {
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #7f889d;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: #f2f4f8;
+  border-color: #dbe2ef;
+}
+
+.remove:focus-visible {
+  outline: 3px solid rgba(34, 126, 219, 0.25);
+  outline-offset: 2px;
+}

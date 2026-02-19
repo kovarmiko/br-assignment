@@ -1,0 +1,87 @@
+<section class="step" [attr.aria-label]="'Step ' + (index() + 1)">
+  <div class="stepHeader">
+    <div class="titleLine">
+      <span class="stepIndex">{{ index() + 1 }}. Step:</span>
+
+      @if (isEditingName()) {
+        <input
+          class="nameInput"
+          type="text"
+          [formControl]="group().controls.name"
+          (blur)="stopEditName()"
+          aria-label="Step name"
+        />
+      } @else {
+        <span class="stepTitle">{{ title() }}</span>
+        <button class="iconBtn" type="button" (click)="startEditName()" aria-label="Rename step">
+          ✎
+        </button>
+      }
+    </div>
+
+    <div class="headerActions">
+      <button class="iconBtn" type="button" (click)="duplicate.emit()" aria-label="Duplicate step">
+        ⧉
+      </button>
+      <button class="iconBtn" type="button" (click)="remove.emit()" aria-label="Delete step">
+        🗑
+      </button>
+    </div>
+  </div>
+
+  <div class="stepBody">
+    <div class="eventGrid">
+      <div class="eventCell">
+        <br-select
+          ariaLabel="Select an event"
+          placeholder="Select an event"
+          [items]="eventOptions()"
+          [formControl]="group().controls.eventType"
+        />
+      </div>
+
+      <div class="primaryCell">
+        @if (showAddAttribute() && group().controls.conditions.length === 0) {
+          <button class="linkBtn" type="button" (click)="addCondition()">
+            + Add an event attribute
+          </button>
+        } @else if (group().controls.conditions.length > 0) {
+          <customer-filter-condition-row
+            [inline]="true"
+            [showAnd]="false"
+            [showRemove]="true"
+            [group]="group().controls.conditions.at(0)!"
+            [attributeOptions]="attributeOptions()"
+            [attributeType]="attributeTypeFor(group().controls.conditions.at(0)!)"
+            [contextLabel]="group().controls.eventType.value"
+            (remove)="removeCondition(0)"
+          />
+        }
+      </div>
+
+      @if (primaryAttributeSelected()) {
+        <div class="refineCell">
+          <button class="refineBtn" type="button" (click)="onRefineMoreClick()">Refine more</button>
+        </div>
+      }
+
+      @if (refineExpanded() && andConditions().length > 0) {
+        <div class="andCell">
+          @for (cond of andConditions(); track $index; let idx = $index) {
+            <customer-filter-condition-row
+              [showAnd]="true"
+              [showRemove]="true"
+              [group]="cond"
+              [attributeOptions]="attributeOptions()"
+              [attributeType]="attributeTypeFor(cond)"
+              [contextLabel]="group().controls.eventType.value"
+              (remove)="removeCondition(idx + 1)"
+            />
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="divider" role="separator" aria-label="Divider"></div>
+</section>

@@ -1,0 +1,110 @@
+<div class="row" [attr.data-and]="showAnd()" [attr.data-inline]="inline()">
+  @if (showAnd()) {
+    <div class="and">AND</div>
+  }
+
+  <div class="controls">
+    <br-select
+      ariaLabel="Select an attribute"
+      placeholder="Select an attribute"
+      searchPlaceholder="Filter events..."
+      [contextLabel]="contextLabel()"
+      [items]="attributeOptions()"
+      [formControl]="group().controls.attribute"
+    />
+
+    @if (group().controls.attribute.value) {
+      <div
+        class="opSelect"
+        (keydown)="onOperatorKeydown($event)"
+        (focusout)="onOperatorFocusOut($event)"
+      >
+        <button
+          class="opTrigger"
+          type="button"
+          role="combobox"
+          [attr.aria-expanded]="operatorMenuOpen()"
+          [attr.aria-controls]="operatorListboxId()"
+          aria-label="Select an operator"
+          (click)="toggleOperatorMenu()"
+        >
+          <span class="opText">{{ operatorLabel() }}</span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+
+        @if (operatorMenuOpen()) {
+          <div class="opPanel" [id]="operatorListboxId()" role="listbox">
+            <div class="opTabs" role="tablist" aria-label="Operator type">
+              <button
+                class="opTab"
+                type="button"
+                role="tab"
+                [attr.aria-selected]="operatorTab() === 'string'"
+                (click)="setOperatorTab('string')"
+              >
+                <span class="opIcon" aria-hidden="true">T</span>
+                <span class="opTabLabel">STRING</span>
+              </button>
+              <button
+                class="opTab"
+                type="button"
+                role="tab"
+                [attr.aria-selected]="operatorTab() === 'number'"
+                (click)="setOperatorTab('number')"
+              >
+                <span class="opIcon" aria-hidden="true">#</span>
+                <span class="opTabLabel">NUMBER</span>
+              </button>
+            </div>
+
+            <div class="opOptions">
+              @for (opt of operatorOptions(); track opt.value) {
+                <button
+                  class="opOption"
+                  type="button"
+                  role="option"
+                  [attr.aria-selected]="opt.value === operator()"
+                  (click)="selectOperator(opt.value)"
+                >
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (isBetween()) {
+        <input
+          class="value valueBetween"
+          [type]="inputType()"
+          [placeholder]="valuePlaceholder()"
+          [formControl]="group().controls.value"
+          aria-label="From value"
+        />
+        <span class="andText" aria-hidden="true">and</span>
+        <input
+          class="value valueBetween"
+          [type]="inputType()"
+          [placeholder]="valuePlaceholder()"
+          [formControl]="group().controls.valueTo"
+          aria-label="To value"
+        />
+      } @else {
+        <input
+          class="value"
+          [type]="inputType()"
+          [placeholder]="valuePlaceholder()"
+          [formControl]="group().controls.value"
+          aria-label="Value"
+        />
+      }
+    }
+
+    @if (showRemove()) {
+      <button class="remove" type="button" (click)="remove.emit()" aria-label="Remove condition">
+        ×
+      </button>
+    }
+  </div>
+</div>
